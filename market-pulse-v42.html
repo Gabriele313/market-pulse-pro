@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Market Pulse Pro</title>
+<style>
+:root{
+--bg:#080d18;
+--card:#111c2d;
+--line:#263449;
+--green:#20d6a0;
+--text:#f1f5f9;
+--muted:#91a1b7;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+header{
+padding:22px 18px;
+padding-top:calc(22px + env(safe-area-inset-top));
+background:#101a2b;
+border-bottom:1px solid var(--line);
+}
+.logo{font-size:24px;font-weight:800}
+.logo span{color:var(--green)}
+.subtitle{
+font-size:11px;
+letter-spacing:1px;
+color:var(--muted);
+margin-top:7px;
+}
+main{
+max-width:1100px;
+margin:auto;
+padding:16px 14px 120px;
+}
+h2{font-size:21px;margin:20px 0 14px}
+h3{font-size:16px;margin:0 0 12px}
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:14px;
+padding:14px;
+margin-bottom:14px;
+overflow:hidden;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+.label{
+color:var(--muted);
+font-size:12px;
+}
+.value{
+font-size:20px;
+font-weight:700;
+margin:8px 0;
+}
+.green{color:var(--green)}
+.note{
+color:var(--muted);
+font-size:12px;
+line-height:1.6;
+}
+button,select{
+background:#172438;
+border:1px solid #334155;
+border-radius:9px;
+color:white;
+padding:12px;
+font-size:14px;
+}
+button{cursor:pointer}
+select{
+width:100%;
+font-size:16px;
+margin-bottom:12px;
+}
+.tabs{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding:4px 0 14px;
+}
+.tabs button{white-space:nowrap}
+.tabs button.active{
+background:var(--green);
+color:#080d18;
+font-weight:bold;
+}
+.page{display:none}
+.page.active{display:block}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+z-index:100;
+background:#101a2b;
+border-top:1px solid var(--line);
+display:flex;
+padding:8px 2px calc(8px + env(safe-area-inset-bottom));
+}
+nav button{
+flex:1;
+min-width:0;
+background:none;
+border:0;
+padding:6px 0;
+font-size:10px;
+color:var(--muted);
+}
+nav button span{
+display:block;
+font-size:21px;
+margin-bottom:5px;
+}
+nav button.active{
+color:var(--green);
+font-weight:bold;
+}
+.widget{
+width:100%;
+min-width:0;
+}
+#chart{height:540px}
+#overview{height:550px}
+#marketList{height:520px}
+#newsFeed{height:650px}
+#calendarFeed{height:650px}
+#technical{height:460px}
+#riskFeed{height:400px}
+a{color:var(--green)}
+.clock{
+font-size:12px;
+color:var(--muted);
+margin-top:12px;
+}
+footer{
+text-align:center;
+font-size:11px;
+color:var(--muted);
+padding:20px 0;
+}
+input[type=number]{display:block;width:100%;padding:12px;background:#172438;color:white;border:1px solid #334155;border-radius:9px;font-size:16px;margin:6px 0 12px} #radResult p{line-height:1.5} #radResult strong{color:var(--green)} #csvData{max-width:100%}</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MARKET <span>PULSE</span> PRO</div>
+<div class="subtitle">LONG TERM INVESTMENT INTELLIGENCE · V4.2 FREE</div>
+<div id="clock" class="clock"></div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+<h2>Investimenti LONG · oltre 5 anni</h2><div class="card"><h3>Radar investimenti</h3><p>Analizza il trend di lungo periodo e le correzioni, senza leva o short.</p><button onclick="openPage('radar')">Apri il radar LONG</button></div>
+
+<div class="grid">
+<div class="card">
+<div class="label">FONTE DATI</div>
+<div class="value green">TradingView</div>
+<div class="label">Mercati finanziari</div>
+</div>
+
+<div class="card">
+<div class="label">TERMINALE</div>
+<div class="value green">V4.2 FREE</div>
+<div class="label">Financial Intelligence</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Panoramica globale</h3>
+<div id="overview" class="widget"></div>
+</div>
+
+<div class="card">
+<h3>Controllo operativo</h3>
+<p class="note">
+1. Controlla il calendario macroeconomico.<br>
+2. Verifica volatilità e forza del dollaro.<br>
+3. Analizza il trend degli asset.<br>
+4. Controlla gli indicatori tecnici.<br>
+5. Verifica prezzi e rischio prima di operare.
+</p>
+</div>
+
+<div class="card">
+<h3>Qualità dei dati</h3>
+<p class="note">
+Le quotazioni possono essere indicative,
+ritardate o non disponibili.
+Gli orari mostrati dall'orologio non
+rappresentano l'ultimo aggiornamento dei prezzi.
+Nessun segnale garantisce risultati finanziari.
+</p>
+</div>
+
+</section>
+
+<section id="radar" class="page">
+<h2>Long Investment Radar</h2><div class="card"><h3>Radar simultaneo crypto</h3><button id="scanAll">Aggiorna BTC, ETH, SOL e XRP</button><p class="note">Dati giornalieri USD CoinGecko. Aggiornamento su richiesta, non in background. Le valutazioni sono tecniche, non raccomandazioni.</p><div id="scanResult" aria-live="polite"></div></div><div class="card"><h3>Analisi su dati giornalieri</h3><details style="margin-bottom:14px"><summary>Configura Twelve Data</summary><p class="note">Incolla la chiave dai tuoi appunti. Rimane in memoria fino alla chiusura o ricarica della pagina; viene inviata a Twelve Data via HTTPS. Non inserirla nel repository. Una pagina web pubblica non offre la protezione di un server privato.</p><input id="tdKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Chiave API Twelve Data" style="width:100%;padding:12px;background:#172438;color:white;border:1px solid #334155;border-radius:9px;font-size:16px"><button id="tdClear" style="margin-top:8px">Rimuovi chiave</button><p class="note">Basic: 8 crediti/minuto e 800/giorno secondo il tuo pannello. Disponibilità per simbolo e mercato da verificare.</p></details><select id="radAsset"></select><button id="autoData">Carica storico automatico</button><p class="note">CoinGecko per BTC, ETH, SOL e XRP; Twelve Data per azioni, ETF e alcuni cambi/metalli, se autorizzati dal piano. Per gli altri strumenti usa CSV. I dati Twelve Data per azioni ed ETF sono richiesti con rettifica per split e dividendi; la disponibilità effettiva della rettifica dipende dal fornitore. Per qualsiasi asset puoi importare un CSV giornaliero con colonne date,close (date ISO AAAA-MM-GG, separatore virgola, decimali con punto). Usa prezzi rettificati per azioni ed ETF, nella stessa valuta.</p><input id="csvData" type="file" accept=".csv,text/csv"><p id="radStatus" role="status" class="note">Nessun dato caricato.</p><div id="radResult"></div></div>
+<div class="card"><h3>Portafoglio e piano di accumulo</h3><label>Capitale già investito (€)<input id="invested" type="number" min="0" step="any"></label><label>Valore attuale (€)<input id="current" type="number" min="0" step="any"></label><label>Versamento mensile (€)<input id="monthly" type="number" min="0" step="any"></label><label>Anni di accumulo<input id="years" type="number" min="1" max="100" value="5"></label><button id="savePlan">Calcola e salva sul dispositivo</button><p id="planResult" role="status"></p><p class="note">Totale versamenti futuri senza ipotesi di rendimento. Il rendimento semplice non considera tempi dei flussi, dividendi, tasse o commissioni.</p></div>
+<div class="card"><h3>Verifica prima di investire</h3><p class="note">ETF: costi, diversificazione, indice e valuta. Azioni: utili, debito e valutazione. Crypto: adozione, liquidità e rischio. Oro e materie prime: ciclo, tassi reali e struttura dello strumento. I riferimenti CFD non sono strumenti da acquistare per questo piano. Il radar non verifica automaticamente questi fondamentali.</p></div></section>
+<section id="markets" class="page">
+
+<h2>Mercati globali</h2>
+
+<div id="categories" class="tabs"></div>
+
+<div class="card">
+<div id="marketList" class="widget"></div>
+</div>
+
+<div class="card">
+<h3>Grafico professionale</h3>
+<select id="asset"></select>
+<div id="chart" class="widget"></div>
+<p class="note">
+I simboli SPX500 e NAS100 sono riferimenti
+CFD, non quotazioni ufficiali degli indici.
+</p>
+</div>
+
+</section>
+
+<section id="news" class="page">
+
+<h2>News Intelligence</h2>
+
+<div class="card">
+<h3>Ultime notizie finanziarie</h3>
+<div id="newsFeed" class="widget"></div>
+</div>
+
+<div class="card">
+<h3>Fonti internazionali</h3><p><a href="https://www.reuters.com/markets/" target="_blank" rel="noopener">Reuters Markets</a></p><p><a href="https://www.bloomberg.com/markets" target="_blank" rel="noopener">Bloomberg Markets</a></p><p><a href="https://www.ft.com/markets" target="_blank" rel="noopener">Financial Times</a></p><p><a href="https://www.cnbc.com/markets/" target="_blank" rel="noopener">CNBC Markets</a></p><p class="note">Per leggere in italiano apri la fonte in Safari e usa Traduci sito web, se disponibile. Alcuni articoli richiedono abbonamento. Nessuna traduzione automatica interna.</p><h3>Fonti istituzionali</h3>
+<p><a href="https://www.federalreserve.gov/newsevents.htm" target="_blank" rel="noopener">Federal Reserve</a></p>
+<p><a href="https://www.ecb.europa.eu/" target="_blank" rel="noopener">Banca Centrale Europea</a></p>
+<p><a href="https://www.bls.gov/" target="_blank" rel="noopener">US Bureau of Labor Statistics</a></p>
+<p><a href="https://ec.europa.eu/eurostat/" target="_blank" rel="noopener">Eurostat</a></p>
+</div>
+
+</section>
+
+<section id="macro" class="page">
+
+<h2>Calendario macroeconomico</h2>
+
+<div class="card">
+<div id="calendarFeed" class="widget"></div>
+</div>
+
+<div class="card">
+<h3>Eventi da monitorare</h3>
+<p>FED e decisioni sui tassi</p>
+<p>BCE e politica monetaria</p>
+<p>CPI e inflazione</p>
+<p>Non Farm Payrolls</p>
+<p>PIL e crescita economica</p>
+<p>PMI manifatturiero e servizi</p>
+<p class="note">
+Verifica il fuso orario degli eventi
+e le eventuali revisioni dei dati.
+</p>
+</div>
+
+</section>
+
+<section id="analysis" class="page">
+
+<h2>Market Intelligence</h2>
+
+<div class="card">
+<h3>Analisi tecnica</h3>
+<select id="technicalAsset"></select>
+<div id="technical" class="widget"></div>
+<p class="note">
+Il riepilogo tecnico TradingView aggrega
+oscillatori e medie mobili.
+Non costituisce una raccomandazione
+personalizzata di investimento.
+</p>
+</div>
+
+<div class="card">
+<h3>Volatilità e rischio</h3>
+<div id="riskFeed" class="widget"></div>
+</div>
+
+<div class="card">
+<h3>Interpretazione del mercato</h3>
+<p><strong>VIX</strong></p>
+<p class="note">
+Misura la volatilità implicita attesa
+dell'S&P 500. Valori crescenti possono
+indicare maggiore incertezza.
+</p>
+<p><strong>DXY</strong></p>
+<p class="note">
+Misura la forza del dollaro rispetto
+a un paniere di valute.
+</p>
+<p><strong>RSI</strong></p>
+<p class="note">
+Sopra 70: possibile ipercomprato.
+Sotto 30: possibile ipervenduto.
+Non sono segnali automatici di inversione.
+</p>
+<p><strong>MACD</strong></p>
+<p class="note">
+Indicatore di momentum e trend.
+Da valutare insieme a prezzo e contesto.
+</p>
+</div>
+
+</section>
+
+<footer>
+MARKET PULSE PRO V4.2 FREE<br>
+Financial Intelligence Terminal
+</footer>
+
+</main>
+
+<nav>
+<button class="active" data-page="home">
+<span>⌂</span>Home
+</button>
+<button data-page="radar"><span>◎</span>Radar</button><button data-page="markets">
+<span>▥</span>Mercati
+</button>
+<button data-page="news">
+<span>▤</span>News
+</button>
+<button data-page="macro">
+<span>▦</span>Macro
+</button>
+<button data-page="analysis">
+<span>◈</span>Analisi
+</button>
+</nav>
+
+<script>
+
+const groups={
+"ETF":[["Vanguard FTSE All-World UCITS ETF","MIL:VWCE"],["iShares Core MSCI World UCITS ETF","MIL:SWDA"],["iShares Core S&P 500 UCITS ETF","MIL:CSSPX"]],
+"Crypto":[
+["Bitcoin","BITSTAMP:BTCUSD"],
+["Ethereum","BITSTAMP:ETHUSD"],
+["Solana","COINBASE:SOLUSD"],
+["XRP","BITSTAMP:XRPUSD"]
+],
+"Indici":[
+["S&P 500 CFD","OANDA:SPX500USD"],
+["Nasdaq 100 CFD","OANDA:NAS100USD"],
+["Dow Jones CFD","OANDA:US30USD"],
+["DAX CFD","OANDA:DE30EUR"],
+["FTSE MIB","TVC:FTMIB"]
+],
+"Materie prime":[
+["Oro","OANDA:XAUUSD"],
+["Argento","OANDA:XAGUSD"],
+["Petrolio WTI","TVC:USOIL"],
+["Gas naturale","TVC:NATURALGAS"]
+],
+"Forex":[
+["EUR/USD","FX:EURUSD"],
+["GBP/USD","FX:GBPUSD"],
+["USD/JPY","FX:USDJPY"],
+["Indice Dollaro","TVC:DXY"]
+],
+"Azioni":[
+["Nvidia","NASDAQ:NVDA"],
+["Apple","NASDAQ:AAPL"],
+["Tesla","NASDAQ:TSLA"],
+["Microsoft","NASDAQ:MSFT"],
+["Amazon","NASDAQ:AMZN"]
+]
+};
+
+const assets=Object.values(groups).flat();
+
+function embed(id,type,config){
+const target=document.getElementById(id);
+target.replaceChildren();
+
+const box=document.createElement("div");
+box.className="tradingview-widget-container";
+box.style.width="100%";
+box.style.height="100%";
+
+const widget=document.createElement("div");
+widget.className="tradingview-widget-container__widget";
+widget.style.width="100%";
+widget.style.height="calc(100% - 25px)";
+box.appendChild(widget);
+
+const credit=document.createElement("div");
+credit.className="tradingview-widget-copyright";
+
+const link=document.createElement("a");
+link.href="https://www.tradingview.com/";
+link.target="_blank";
+link.rel="noopener";
+link.textContent="Dati e grafici TradingView";
+link.style.fontSize="11px";
+
+credit.appendChild(link);
+box.appendChild(credit);
+
+const script=document.createElement("script");
+script.src="https://s3.tradingview.com/external-embedding/embed-widget-"+type+".js";
+script.async=true;
+script.textContent=JSON.stringify(config);
+
+target.appendChild(box);
+box.appendChild(script);
+}
+
+function fillSelect(id){
+const select=document.getElementById(id);
+assets.forEach(([name,symbol])=>{
+const option=document.createElement("option");
+option.value=symbol;
+option.textContent=name;
+select.appendChild(option);
+});
+}
+
+fillSelect("asset");
+fillSelect("technicalAsset");
+
+function loadOverview(){
+embed("overview","market-overview",{
+colorTheme:"dark",
+dateRange:"1D",
+showChart:true,
+locale:"it",
+width:"100%",
+height:"100%",
+isTransparent:false,
+tabs:[
+{
+title:"Principali",
+symbols:[
+{s:"BITSTAMP:BTCUSD",d:"Bitcoin"},
+{s:"BITSTAMP:ETHUSD",d:"Ethereum"},
+{s:"OANDA:SPX500USD",d:"S&P 500 CFD"},
+{s:"OANDA:NAS100USD",d:"Nasdaq CFD"},
+{s:"OANDA:XAUUSD",d:"Oro"},
+{s:"TVC:USOIL",d:"Petrolio"},
+{s:"FX:EURUSD",d:"EUR/USD"},
+{s:"TVC:DXY",d:"Dollaro"}
+]
+},
+...Object.entries(groups).map(([name,list])=>({
+title:name,
+symbols:list.map(([n,s])=>({s:s,d:n}))
+}))
+]
+});
+}
+
+function loadList(category){
+embed("marketList","market-quotes",{
+width:"100%",
+height:"100%",
+colorTheme:"dark",
+locale:"it",
+isTransparent:false,
+showSymbolLogo:true,
+symbolsGroups:[{
+name:category,
+symbols:groups[category].map(([n,s])=>({
+name:s,
+displayName:n
+}))
+}]
+});
+}
+
+function loadChart(symbol){
+embed("chart","advanced-chart",{
+autosize:true,
+symbol:symbol,
+interval:"W",
+timezone:"Europe/Rome",
+theme:"dark",
+style:"1",
+locale:"it",
+allow_symbol_change:false,
+hide_top_toolbar:false,
+hide_legend:false,
+calendar:false,
+studies:[
+"STD;RSI",
+"STD;MACD"
+],
+support_host:"https://www.tradingview.com"
+});
+}
+
+function loadTechnical(symbol){
+embed("technical","technical-analysis",{
+interval:"1W",
+width:"100%",
+height:"100%",
+isTransparent:false,
+symbol:symbol,
+showIntervalTabs:true,
+locale:"it",
+colorTheme:"dark"
+});
+}
+
+function loadRisk(){
+embed("riskFeed","market-quotes",{
+width:"100%",
+height:"100%",
+colorTheme:"dark",
+locale:"it",
+showSymbolLogo:true,
+isTransparent:false,
+symbolsGroups:[{
+name:"Rischio e volatilità",
+symbols:[
+{name:"TVC:VIX",displayName:"VIX"},
+{name:"TVC:DXY",displayName:"Dollaro"},
+{name:"TVC:US10Y",displayName:"Rendimento USA 10Y"},
+{name:"OANDA:XAUUSD",displayName:"Oro"},
+{name:"TVC:USOIL",displayName:"Petrolio"}
+]
+}]
+});
+}
+
+let category="Crypto";
+
+Object.keys(groups).forEach(name=>{
+const button=document.createElement("button");
+button.textContent=name;
+if(name===category)button.classList.add("active");
+
+button.onclick=()=>{
+category=name;
+document.querySelectorAll("#categories button")
+.forEach(b=>b.classList.toggle("active",b===button));
+
+document.getElementById("asset").value=groups[name][0][1];
+loadList(name);
+loadChart(groups[name][0][1]);
+};
+
+document.getElementById("categories").appendChild(button);
+});
+
+document.getElementById("asset").onchange=function(){
+loadChart(this.value);
+};
+
+document.getElementById("technicalAsset").onchange=function(){
+loadTechnical(this.value);
+};
+
+const initialized=new Set();
+
+function openPage(name){
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.toggle("active",page.id===name);
+});
+
+document.querySelectorAll("nav button").forEach(button=>{
+button.classList.toggle("active",button.dataset.page===name);
+});
+
+window.scrollTo(0,0);
+
+if(initialized.has(name))return;
+initialized.add(name);
+
+if(name==="home")loadOverview();
+
+if(name==="markets"){
+loadList(category);
+loadChart(document.getElementById("asset").value);
+}
+
+if(name==="news"){
+embed("newsFeed","timeline",{
+feedMode:"all_symbols",
+isTransparent:false,
+displayMode:"regular",
+width:"100%",
+height:"100%",
+colorTheme:"dark",
+locale:"it"
+});
+}
+
+if(name==="macro"){
+embed("calendarFeed","events",{
+colorTheme:"dark",
+isTransparent:false,
+width:"100%",
+height:"100%",
+locale:"it",
+importanceFilter:"0,1",
+countryFilter:"us,eu,it,de,gb,cn,jp"
+});
+}
+
+if(name==="analysis"){
+loadTechnical(document.getElementById("technicalAsset").value);
+loadRisk();
+}
+}
+
+document.querySelectorAll("nav button").forEach(button=>{
+button.onclick=()=>openPage(button.dataset.page);
+});
+
+function updateClock(){
+document.getElementById("clock").textContent=
+"Ora italiana · "+
+new Date().toLocaleString("it-IT",{
+timeZone:"Europe/Rome"
+});
+}
+
+
+fillSelect("radAsset");
+const rad=document.getElementById("radAsset"), statusEl=document.getElementById("radStatus"), result=document.getElementById("radResult");
+let requestId=0;
+function clearRadar(){requestId++;result.replaceChildren();statusEl.textContent="Nessun dato caricato per questo asset.";document.getElementById("csvData").value="";}
+rad.onchange=clearRadar;
+function metrics(rows){
+ const map=new Map();for(const [d,p] of rows){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d||!Number.isFinite(p)||p<=0)throw Error("Data o prezzo non valido");map.set(d,p);}
+ const a=[...map].sort((x,y)=>x[0].localeCompare(y[0]));if(a.length<200)throw Error("Servono almeno 200 chiusure giornaliere distinte.");
+ const last=a.at(-1), age=(Date.now()-Date.parse(last[0]))/86400000;if(age>7||age<0)throw Error("Ultima chiusura non recente o futura.");
+ if(a.some((x,i)=>i>0&&(Date.parse(x[0])-Date.parse(a[i-1][0]))/86400000>10))throw Error("Storico con intervalli troppo ampi: verifica i dati giornalieri.");
+ const p=a.map(x=>x[1]), mean=n=>p.slice(-n).reduce((x,y)=>x+y,0)/n, m50=mean(50),m200=mean(200), close=last[1], high=Math.max(...p.slice(-200)), dd=100*(close/high-1);
+ let up=0,down=0;for(let i=1;i<=14;i++){let d=p[p.length-i]-p[p.length-i-1];up+=Math.max(d,0);down+=Math.max(-d,0);}const rsi=up+down===0?50:100*up/(up+down);
+ let label,why;if(close<m200&&m50<m200){label="Riesaminare la tesi / rischio";why="Prezzo e media a 50 sedute sotto la media a 200. Non è un ordine di vendita.";}else if(close>m200&&m50>m200&&dd<=-5&&rsi>=35&&rsi<=65){label="Valutare accumulo";why="Trend positivo con correzione di almeno il 5% dal massimo delle ultime 200 sedute.";}else if(close>m50&&m50>m200&&rsi<70){label="Valutare ingresso / mantenimento";why="Prezzo e medie allineati al rialzo. Verificare valutazione e portafoglio.";}else{label="Attendere / monitorare";why="Condizioni tecniche miste o prezzo esteso.";}
+ return {a,last,close,m50,m200,rsi,dd,label,why};
+}
+function analyze(rows,source){
+ const {a,last,close,m50,m200,rsi,dd,label,why}=metrics(rows);
+ statusEl.textContent=source+" · ultima chiusura "+last[0]+" · "+a.length+" sedute";
+ result.replaceChildren();for(const [k,v] of [["Valutazione tecnica",label],["Motivo",why],["Chiusura",close.toFixed(2)],["SMA 50 / 200",m50.toFixed(2)+" / "+m200.toFixed(2)],["RSI semplice 14",rsi.toFixed(1)],["Distanza dal massimo 200 sedute",dd.toFixed(1)+"%"],["Medie da monitorare (non livelli di acquisto)",Math.min(m50,m200).toFixed(2)+" – "+Math.max(m50,m200).toFixed(2)],["Limiti","Regole illustrative non validate con backtest. Medie mobili non equivalgono a supporti certi. Nessun segnale personalizzato, nessuna previsione di rendimento."]]){const el=document.createElement("p"),b=document.createElement("strong");b.textContent=k+": ";el.append(b,document.createTextNode(v));result.append(el);}
+ const w=document.createElement("p");w.textContent=weeklyInfo(a);result.append(w);
+}
+document.getElementById("csvData").onchange=async function(){const f=this.files[0];if(!f)return;const id=++requestId;result.replaceChildren();try{const lines=(await f.text()).trim().split(/\r?\n/);if(id!==requestId)return;const h=lines.shift().replace(/^\uFEFF/,"").toLowerCase().split(",").map(x=>x.trim());const di=h.indexOf("date"),ci=h.indexOf("close");if(di<0||ci<0)throw Error("Intestazione richiesta: date,close");analyze(lines.filter(x=>x.trim()).map(x=>{const c=x.split(",");return [c[di].trim(),Number(c[ci])];}),"CSV importato (asset e valuta dichiarati dall’utente)");}catch(e){if(id===requestId)statusEl.textContent=e.message;}};
+const coins={"BITSTAMP:BTCUSD":"bitcoin","BITSTAMP:ETHUSD":"ethereum","COINBASE:SOLUSD":"solana","BITSTAMP:XRPUSD":"ripple"};
+const cache=new Map();
+async function getCrypto(symbol){const coin=coins[symbol];if(!coin)throw Error("Per questo asset importa un CSV.");const old=cache.get(coin);if(old&&Date.now()-old.time<300000)return old.rows;const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),20000);try{const r=await fetch("https://api.coingecko.com/api/v3/coins/"+coin+"/market_chart?vs_currency=usd&days=365&interval=daily",{signal:ctrl.signal});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json(),today=new Date().toISOString().slice(0,10);const rows=j.prices.map(([t,p])=>[new Date(t).toISOString().slice(0,10),p]).filter(x=>x[0]<today);metrics(rows);cache.set(coin,{time:Date.now(),rows});return rows;}finally{clearTimeout(timer);}}
+const tdSymbols={"MIL:VWCE":["VWCE","XMIL"],"MIL:SWDA":["SWDA","XMIL"],"MIL:CSSPX":["CSSPX","XMIL"],"NASDAQ:NVDA":["NVDA","XNAS"],"NASDAQ:AAPL":["AAPL","XNAS"],"NASDAQ:TSLA":["TSLA","XNAS"],"NASDAQ:MSFT":["MSFT","XNAS"],"NASDAQ:AMZN":["AMZN","XNAS"],"FX:EURUSD":["EUR/USD"],"FX:GBPUSD":["GBP/USD"],"FX:USDJPY":["USD/JPY"],"OANDA:XAUUSD":["XAU/USD"],"OANDA:XAGUSD":["XAG/USD"]};
+const tdKey=document.getElementById("tdKey");let tdLast=0;
+document.getElementById("tdClear").onclick=()=>{tdKey.value="";clearRadar();};
+async function getTwelve(symbol){
+ const spec=tdSymbols[symbol];if(!spec)throw Error("Storico automatico non configurato per questo strumento. Importa un CSV.");
+ const key=tdKey.value.trim();if(!key)throw Error("Apri Configura Twelve Data e incolla la chiave API.");
+ if(Date.now()-tdLast<8000)throw Error("Attendi almeno 8 secondi tra le richieste Twelve Data.");tdLast=Date.now();
+ const q=new URLSearchParams({symbol:spec[0],interval:"1day",outputsize:"320",apikey:key});if(spec[1]){q.set("mic_code",spec[1]);q.set("adjust","all");}
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+ try{const r=await fetch("https://api.twelvedata.com/time_series?"+q,{signal:ctrl.signal,cache:"no-store",referrerPolicy:"no-referrer"});if(!r.ok)throw Error("Twelve Data HTTP "+r.status+". Verifica piano, chiave e crediti.");const j=await r.json();if(j.status==="error"||!Array.isArray(j.values))throw Error("Twelve Data non disponibile per questo simbolo (codice "+(Number(j.code)||"n/d")+"). Verifica piano e mercato oppure usa CSV.");
+ const today=new Date().toISOString().slice(0,10), rows=j.values.map(v=>[v.datetime,Number(v.close)]).filter(x=>x[0]<today);metrics(rows);return {rows,source:"Twelve Data · "+spec[0]+" · "+(j.meta?.currency||"valuta non dichiarata")+(spec[1]?" · rettifica richiesta, non verificata":"")};
+ }finally{clearTimeout(timer);}
+}
+document.getElementById("autoData").onclick=async function(){const id=++requestId,symbol=rad.value;result.replaceChildren();statusEl.textContent="Caricamento…";this.disabled=true;try{const data=coins[symbol]?{rows:await getCrypto(symbol),source:"CoinGecko USD · campioni giornalieri UTC"}:await getTwelve(symbol);if(id===requestId)analyze(data.rows,data.source);}catch(e){if(id===requestId)statusEl.textContent="Recupero non riuscito: "+e.message;}finally{this.disabled=false;}};
+function signalColor(label){return label.startsWith("Riesaminare")?"#ff8290":label.startsWith("Valutare accumulo")?"#f0c66c":label.startsWith("Valutare ingresso")?"#20d6a0":"#a9b8cb";}
+function weeklyInfo(a){const weeks=new Map();for(const [d,p] of a){const dt=new Date(d+"T00:00:00Z");dt.setUTCDate(dt.getUTCDate()-((dt.getUTCDay()+6)%7));weeks.set(dt.toISOString().slice(0,10),p);}const now=new Date();now.setUTCHours(0,0,0,0);now.setUTCDate(now.getUTCDate()-((now.getUTCDay()+6)%7));weeks.delete(now.toISOString().slice(0,10));const w=[...weeks.values()];if(w.length<40)return "Storico settimanale insufficiente";const avg=w.slice(-40).reduce((x,y)=>x+y,0)/40;return "Ultima settimana conclusa: "+(w.at(-1)>avg?"sopra":"sotto")+" SMA 40 settimane ("+avg.toFixed(2)+")";}
+document.getElementById("scanAll").onclick=async function(){this.disabled=true;const out=document.getElementById("scanResult");out.replaceChildren();try{for(const symbol of Object.keys(coins)){const name=assets.find(x=>x[1]===symbol)[0], el=document.createElement("div");el.style.cssText="border-top:1px solid var(--line);padding:12px 0";el.textContent=name+" · caricamento…";out.append(el);try{const m=metrics(await getCrypto(symbol));el.replaceChildren();const h=document.createElement("strong");h.textContent=name+" · "+m.label;h.style.color=signalColor(m.label);el.append(h);for(const line of ["USD "+m.close.toFixed(2)+" · "+m.last[0],"Correzione: "+m.dd.toFixed(1)+"% · RSI: "+m.rsi.toFixed(1),weeklyInfo(m.a),m.why]){const p=document.createElement("p");p.textContent=line;el.append(p);}}catch(e){el.textContent=name+" · dati non disponibili: "+e.message;}await new Promise(r=>setTimeout(r,1100));}}finally{this.disabled=false;}};
+const planIds=["invested","current","monthly","years"];
+try{const saved=JSON.parse(localStorage.getItem("mp4plan")||"null");if(saved)planIds.forEach((k,i)=>document.getElementById(k).value=saved[i]);}catch(e){}
+document.getElementById("savePlan").onclick=()=>{const raw=planIds.map(k=>document.getElementById(k).value),[i,c,m,y]=raw.map(Number),out=document.getElementById("planResult");if(raw.some(x=>x==="")||![i,c,m,y].every(Number.isFinite)||Math.min(i,c,m)<0||y<1||y>100||!Number.isInteger(y)){out.textContent="Inserisci valori validi.";return;}const eur=x=>x.toLocaleString("it-IT",{style:"currency",currency:"EUR"});out.textContent="Differenza valore/capitale: "+eur(c-i)+(i>0?" ("+((c-i)/i*100).toFixed(1)+"%)":"")+" · Versamenti futuri: "+eur(m*12*y);try{localStorage.setItem("mp4plan",JSON.stringify(raw));}catch(e){out.textContent+=" · Salvataggio locale non disponibile.";}};
+
+updateClock();
+setInterval(updateClock,1000);
+openPage("home");
+
+</script>
+</body>
+</html>
