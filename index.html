@@ -3,225 +3,643 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Market Pulse Pro</title>
 <style>
+:root{
+--bg:#080d18;
+--card:#111c2d;
+--line:#263449;
+--green:#20d6a0;
+--text:#f1f5f9;
+--muted:#91a1b7;
+}
 *{box-sizing:border-box}
 body{
 margin:0;
-background:#080d18;
-color:#f1f5f9;
-font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
 }
 header{
-padding:24px 18px;
+padding:22px 18px;
+padding-top:calc(22px + env(safe-area-inset-top));
 background:#101a2b;
-border-bottom:1px solid #263449;
+border-bottom:1px solid var(--line);
 }
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#20d6a0}
+.logo{font-size:24px;font-weight:800}
+.logo span{color:var(--green)}
 .subtitle{
-color:#8b9bb1;
-font-size:12px;
-margin-top:8px;
+font-size:11px;
+letter-spacing:1px;
+color:var(--muted);
+margin-top:7px;
 }
 main{
-padding:16px;
 max-width:1100px;
 margin:auto;
+padding:16px 14px 120px;
 }
-h2{font-size:19px;margin:25px 0 14px}
+h2{font-size:21px;margin:20px 0 14px}
+h3{font-size:16px;margin:0 0 12px}
 .card{
-background:#111c2d;
-border:1px solid #263449;
+background:var(--card);
+border:1px solid var(--line);
 border-radius:14px;
 padding:14px;
-margin-bottom:16px;
+margin-bottom:14px;
+overflow:hidden;
 }
 .grid{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:12px;
+gap:10px;
 }
-.label{color:#8b9bb1;font-size:13px}
-.value{font-size:23px;font-weight:bold;margin:10px 0}
-.green{color:#20d6a0}
-select{
-width:100%;
-background:#172438;
-color:white;
-padding:14px;
-border:1px solid #334155;
-border-radius:9px;
-font-size:16px;
-margin-bottom:14px;
+.label{
+color:var(--muted);
+font-size:12px;
 }
-#chart{height:520px}
+.value{
+font-size:20px;
+font-weight:700;
+margin:8px 0;
+}
+.green{color:var(--green)}
 .note{
-color:#8b9bb1;
+color:var(--muted);
 font-size:12px;
 line-height:1.6;
 }
+button,select{
+background:#172438;
+border:1px solid #334155;
+border-radius:9px;
+color:white;
+padding:12px;
+font-size:14px;
+}
+button{cursor:pointer}
+select{
+width:100%;
+font-size:16px;
+margin-bottom:12px;
+}
+.tabs{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding:4px 0 14px;
+}
+.tabs button{white-space:nowrap}
+.tabs button.active{
+background:var(--green);
+color:#080d18;
+font-weight:bold;
+}
+.page{display:none}
+.page.active{display:block}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+z-index:100;
+background:#101a2b;
+border-top:1px solid var(--line);
+display:flex;
+padding:8px 2px calc(8px + env(safe-area-inset-bottom));
+}
+nav button{
+flex:1;
+min-width:0;
+background:none;
+border:0;
+padding:6px 0;
+font-size:10px;
+color:var(--muted);
+}
+nav button span{
+display:block;
+font-size:21px;
+margin-bottom:5px;
+}
+nav button.active{
+color:var(--green);
+font-weight:bold;
+}
+.widget{
+width:100%;
+min-width:0;
+}
+#chart{height:540px}
+#overview{height:550px}
+#marketList{height:520px}
+#newsFeed{height:650px}
+#calendarFeed{height:650px}
+#technical{height:460px}
+#riskFeed{height:400px}
+a{color:var(--green)}
+.clock{
+font-size:12px;
+color:var(--muted);
+margin-top:12px;
+}
 footer{
 text-align:center;
-padding:25px;
-color:#8b9bb1;
-font-size:12px;
+font-size:11px;
+color:var(--muted);
+padding:20px 0;
 }
-a{color:#20d6a0}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">MARKET <span>PULSE</span> PRO</div>
-<div class="subtitle">PROFESSIONAL MARKET MONITOR · V2.0</div>
+<div class="subtitle">FINANCIAL INTELLIGENCE TERMINAL · V3.0</div>
+<div id="clock" class="clock"></div>
 </header>
 
 <main>
 
-<h2>Panoramica mercato</h2>
+<section id="home" class="page active">
+
+<h2>Market Dashboard</h2>
 
 <div class="grid">
 <div class="card">
-<div class="label">Fonte dati</div>
+<div class="label">FONTE DATI</div>
 <div class="value green">TradingView</div>
-<div class="label">Quotazioni di mercato</div>
+<div class="label">Mercati finanziari</div>
 </div>
 
 <div class="card">
-<div class="label">Watchlist</div>
-<div class="value">10 asset</div>
-<div class="label">Mercati globali</div>
+<div class="label">TERMINALE</div>
+<div class="value green">V3.0</div>
+<div class="label">Financial Intelligence</div>
 </div>
 </div>
-
-<h2>Quotazioni principali</h2>
-
-<div class="tradingview-widget-container">
-<div class="tradingview-widget-container__widget"></div>
-<div class="tradingview-widget-copyright">
-<a href="https://www.tradingview.com/" target="_blank" rel="noopener">Dati di mercato TradingView</a>
-</div>
-<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-{
-"symbols":[
-{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},
-{"proName":"BITSTAMP:ETHUSD","title":"Ethereum"},
-{"proName":"SP:SPX","title":"S&P 500"},
-{"proName":"NASDAQ:NDX","title":"Nasdaq 100"},
-{"proName":"OANDA:XAUUSD","title":"Oro"},
-{"proName":"TVC:USOIL","title":"Petrolio"},
-{"proName":"FX:EURUSD","title":"EUR/USD"},
-{"proName":"TVC:DXY","title":"Dollaro"},
-{"proName":"NASDAQ:NVDA","title":"Nvidia"},
-{"proName":"NASDAQ:AAPL","title":"Apple"}
-],
-"showSymbolLogo":true,
-"isTransparent":false,
-"displayMode":"adaptive",
-"colorTheme":"dark",
-"locale":"it"
-}
-</script>
-</div>
-
-<h2>Grafico professionale</h2>
 
 <div class="card">
-<select id="asset" aria-label="Seleziona mercato">
-<option value="BITSTAMP:BTCUSD">Bitcoin</option>
-<option value="BITSTAMP:ETHUSD">Ethereum</option>
-<option value="SP:SPX">S&P 500</option>
-<option value="NASDAQ:NDX">Nasdaq 100</option>
-<option value="OANDA:XAUUSD">Oro</option>
-<option value="TVC:USOIL">Petrolio WTI</option>
-<option value="FX:EURUSD">EUR/USD</option>
-<option value="TVC:DXY">Indice Dollaro</option>
-<option value="NASDAQ:NVDA">Nvidia</option>
-<option value="NASDAQ:AAPL">Apple</option>
-</select>
+<h3>Panoramica globale</h3>
+<div id="overview" class="widget"></div>
+</div>
 
-<div id="chart"></div>
-
+<div class="card">
+<h3>Controllo operativo</h3>
 <p class="note">
-Seleziona un asset per visualizzare il grafico.
-Puoi modificare intervallo temporale e indicatori
-direttamente dal grafico.
+1. Controlla il calendario macroeconomico.<br>
+2. Verifica volatilità e forza del dollaro.<br>
+3. Analizza il trend degli asset.<br>
+4. Controlla gli indicatori tecnici.<br>
+5. Verifica prezzi e rischio prima di operare.
 </p>
 </div>
 
 <div class="card">
-<div class="label">Informazioni sui dati</div>
+<h3>Qualità dei dati</h3>
 <p class="note">
-Le quotazioni sono fornite da TradingView.
-Alcuni mercati possono avere dati ritardati
-o non disponibili. Verificare sempre i prezzi
-prima di effettuare operazioni finanziarie.
+Le quotazioni possono essere indicative,
+ritardate o non disponibili.
+Gli orari mostrati dall'orologio non
+rappresentano l'ultimo aggiornamento dei prezzi.
+Nessun segnale garantisce risultati finanziari.
 </p>
 </div>
+
+</section>
+
+<section id="markets" class="page">
+
+<h2>Mercati globali</h2>
+
+<div id="categories" class="tabs"></div>
+
+<div class="card">
+<div id="marketList" class="widget"></div>
+</div>
+
+<div class="card">
+<h3>Grafico professionale</h3>
+<select id="asset"></select>
+<div id="chart" class="widget"></div>
+<p class="note">
+I simboli SPX500 e NAS100 sono riferimenti
+CFD, non quotazioni ufficiali degli indici.
+</p>
+</div>
+
+</section>
+
+<section id="news" class="page">
+
+<h2>News Intelligence</h2>
+
+<div class="card">
+<h3>Ultime notizie finanziarie</h3>
+<div id="newsFeed" class="widget"></div>
+</div>
+
+<div class="card">
+<h3>Fonti istituzionali</h3>
+<p><a href="https://www.federalreserve.gov/newsevents.htm" target="_blank" rel="noopener">Federal Reserve</a></p>
+<p><a href="https://www.ecb.europa.eu/" target="_blank" rel="noopener">Banca Centrale Europea</a></p>
+<p><a href="https://www.bls.gov/" target="_blank" rel="noopener">US Bureau of Labor Statistics</a></p>
+<p><a href="https://ec.europa.eu/eurostat/" target="_blank" rel="noopener">Eurostat</a></p>
+</div>
+
+</section>
+
+<section id="macro" class="page">
+
+<h2>Calendario macroeconomico</h2>
+
+<div class="card">
+<div id="calendarFeed" class="widget"></div>
+</div>
+
+<div class="card">
+<h3>Eventi da monitorare</h3>
+<p>FED e decisioni sui tassi</p>
+<p>BCE e politica monetaria</p>
+<p>CPI e inflazione</p>
+<p>Non Farm Payrolls</p>
+<p>PIL e crescita economica</p>
+<p>PMI manifatturiero e servizi</p>
+<p class="note">
+Verifica il fuso orario degli eventi
+e le eventuali revisioni dei dati.
+</p>
+</div>
+
+</section>
+
+<section id="analysis" class="page">
+
+<h2>Market Intelligence</h2>
+
+<div class="card">
+<h3>Analisi tecnica</h3>
+<select id="technicalAsset"></select>
+<div id="technical" class="widget"></div>
+<p class="note">
+Il riepilogo tecnico TradingView aggrega
+oscillatori e medie mobili.
+Non costituisce una raccomandazione
+personalizzata di investimento.
+</p>
+</div>
+
+<div class="card">
+<h3>Volatilità e rischio</h3>
+<div id="riskFeed" class="widget"></div>
+</div>
+
+<div class="card">
+<h3>Interpretazione del mercato</h3>
+<p><strong>VIX</strong></p>
+<p class="note">
+Misura la volatilità implicita attesa
+dell'S&P 500. Valori crescenti possono
+indicare maggiore incertezza.
+</p>
+<p><strong>DXY</strong></p>
+<p class="note">
+Misura la forza del dollaro rispetto
+a un paniere di valute.
+</p>
+<p><strong>RSI</strong></p>
+<p class="note">
+Sopra 70: possibile ipercomprato.
+Sotto 30: possibile ipervenduto.
+Non sono segnali automatici di inversione.
+</p>
+<p><strong>MACD</strong></p>
+<p class="note">
+Indicatore di momentum e trend.
+Da valutare insieme a prezzo e contesto.
+</p>
+</div>
+
+</section>
+
+<footer>
+MARKET PULSE PRO V3.0<br>
+Financial Intelligence Terminal
+</footer>
 
 </main>
 
-<footer>
-MARKET PULSE PRO · VERSIONE 2.0<br>
-Financial Market Intelligence
-</footer>
+<nav>
+<button class="active" data-page="home">
+<span>⌂</span>Home
+</button>
+<button data-page="markets">
+<span>▥</span>Mercati
+</button>
+<button data-page="news">
+<span>▤</span>News
+</button>
+<button data-page="macro">
+<span>▦</span>Macro
+</button>
+<button data-page="analysis">
+<span>◈</span>Analisi
+</button>
+</nav>
 
 <script>
-function loadChart(symbol){
-const chart=document.getElementById("chart");
-chart.replaceChildren();
 
-const container=document.createElement("div");
-container.className="tradingview-widget-container";
-container.style.height="100%";
-container.style.width="100%";
+const groups={
+"Crypto":[
+["Bitcoin","BITSTAMP:BTCUSD"],
+["Ethereum","BITSTAMP:ETHUSD"],
+["Solana","COINBASE:SOLUSD"],
+["XRP","BITSTAMP:XRPUSD"]
+],
+"Indici":[
+["S&P 500 CFD","OANDA:SPX500USD"],
+["Nasdaq 100 CFD","OANDA:NAS100USD"],
+["Dow Jones CFD","OANDA:US30USD"],
+["DAX CFD","OANDA:DE30EUR"],
+["FTSE MIB","TVC:FTMIB"]
+],
+"Materie prime":[
+["Oro","OANDA:XAUUSD"],
+["Argento","OANDA:XAGUSD"],
+["Petrolio WTI","TVC:USOIL"],
+["Gas naturale","TVC:NATURALGAS"]
+],
+"Forex":[
+["EUR/USD","FX:EURUSD"],
+["GBP/USD","FX:GBPUSD"],
+["USD/JPY","FX:USDJPY"],
+["Indice Dollaro","TVC:DXY"]
+],
+"Azioni":[
+["Nvidia","NASDAQ:NVDA"],
+["Apple","NASDAQ:AAPL"],
+["Tesla","NASDAQ:TSLA"],
+["Microsoft","NASDAQ:MSFT"],
+["Amazon","NASDAQ:AMZN"]
+]
+};
+
+const assets=Object.values(groups).flat();
+
+function embed(id,type,config){
+const target=document.getElementById(id);
+target.replaceChildren();
+
+const box=document.createElement("div");
+box.className="tradingview-widget-container";
+box.style.width="100%";
+box.style.height="100%";
 
 const widget=document.createElement("div");
 widget.className="tradingview-widget-container__widget";
-widget.style.height="calc(100% - 32px)";
 widget.style.width="100%";
-container.appendChild(widget);
+widget.style.height="calc(100% - 25px)";
+box.appendChild(widget);
 
 const credit=document.createElement("div");
 credit.className="tradingview-widget-copyright";
+
 const link=document.createElement("a");
 link.href="https://www.tradingview.com/";
 link.target="_blank";
 link.rel="noopener";
-link.textContent="Grafici TradingView";
+link.textContent="Dati e grafici TradingView";
+link.style.fontSize="11px";
+
 credit.appendChild(link);
-container.appendChild(credit);
+box.appendChild(credit);
 
 const script=document.createElement("script");
-script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+script.src="https://s3.tradingview.com/external-embedding/embed-widget-"+type+".js";
 script.async=true;
-script.textContent=JSON.stringify({
-"autosize":true,
-"symbol":symbol,
-"interval":"60",
-"timezone":"Europe/Rome",
-"theme":"dark",
-"style":"1",
-"locale":"it",
-"allow_symbol_change":true,
-"hide_top_toolbar":false,
-"hide_legend":false,
-"calendar":false,
-"support_host":"https://www.tradingview.com"
-});
-container.appendChild(script);
-chart.appendChild(container);
+script.textContent=JSON.stringify(config);
+
+target.appendChild(box);
+box.appendChild(script);
 }
 
-document.getElementById("asset").addEventListener(
-"change",function(){loadChart(this.value);}
-);
+function fillSelect(id){
+const select=document.getElementById(id);
+assets.forEach(([name,symbol])=>{
+const option=document.createElement("option");
+option.value=symbol;
+option.textContent=name;
+select.appendChild(option);
+});
+}
 
+fillSelect("asset");
+fillSelect("technicalAsset");
+
+function loadOverview(){
+embed("overview","market-overview",{
+colorTheme:"dark",
+dateRange:"1D",
+showChart:true,
+locale:"it",
+width:"100%",
+height:"100%",
+isTransparent:false,
+tabs:[
+{
+title:"Principali",
+symbols:[
+{s:"BITSTAMP:BTCUSD",d:"Bitcoin"},
+{s:"BITSTAMP:ETHUSD",d:"Ethereum"},
+{s:"OANDA:SPX500USD",d:"S&P 500 CFD"},
+{s:"OANDA:NAS100USD",d:"Nasdaq CFD"},
+{s:"OANDA:XAUUSD",d:"Oro"},
+{s:"TVC:USOIL",d:"Petrolio"},
+{s:"FX:EURUSD",d:"EUR/USD"},
+{s:"TVC:DXY",d:"Dollaro"}
+]
+},
+...Object.entries(groups).map(([name,list])=>({
+title:name,
+symbols:list.map(([n,s])=>({s:s,d:n}))
+}))
+]
+});
+}
+
+function loadList(category){
+embed("marketList","market-quotes",{
+width:"100%",
+height:"100%",
+colorTheme:"dark",
+locale:"it",
+isTransparent:false,
+showSymbolLogo:true,
+symbolsGroups:[{
+name:category,
+symbols:groups[category].map(([n,s])=>({
+name:s,
+displayName:n
+}))
+}]
+});
+}
+
+function loadChart(symbol){
+embed("chart","advanced-chart",{
+autosize:true,
+symbol:symbol,
+interval:"60",
+timezone:"Europe/Rome",
+theme:"dark",
+style:"1",
+locale:"it",
+allow_symbol_change:false,
+hide_top_toolbar:false,
+hide_legend:false,
+calendar:false,
+studies:[
+"STD;RSI",
+"STD;MACD"
+],
+support_host:"https://www.tradingview.com"
+});
+}
+
+function loadTechnical(symbol){
+embed("technical","technical-analysis",{
+interval:"1h",
+width:"100%",
+height:"100%",
+isTransparent:false,
+symbol:symbol,
+showIntervalTabs:true,
+locale:"it",
+colorTheme:"dark"
+});
+}
+
+function loadRisk(){
+embed("riskFeed","market-quotes",{
+width:"100%",
+height:"100%",
+colorTheme:"dark",
+locale:"it",
+showSymbolLogo:true,
+isTransparent:false,
+symbolsGroups:[{
+name:"Rischio e volatilità",
+symbols:[
+{name:"TVC:VIX",displayName:"VIX"},
+{name:"TVC:DXY",displayName:"Dollaro"},
+{name:"TVC:US10Y",displayName:"Rendimento USA 10Y"},
+{name:"OANDA:XAUUSD",displayName:"Oro"},
+{name:"TVC:USOIL",displayName:"Petrolio"}
+]
+}]
+});
+}
+
+let category="Crypto";
+
+Object.keys(groups).forEach(name=>{
+const button=document.createElement("button");
+button.textContent=name;
+if(name===category)button.classList.add("active");
+
+button.onclick=()=>{
+category=name;
+document.querySelectorAll("#categories button")
+.forEach(b=>b.classList.toggle("active",b===button));
+
+document.getElementById("asset").value=groups[name][0][1];
+loadList(name);
+loadChart(groups[name][0][1]);
+};
+
+document.getElementById("categories").appendChild(button);
+});
+
+document.getElementById("asset").onchange=function(){
+loadChart(this.value);
+};
+
+document.getElementById("technicalAsset").onchange=function(){
+loadTechnical(this.value);
+};
+
+const initialized=new Set();
+
+function openPage(name){
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.toggle("active",page.id===name);
+});
+
+document.querySelectorAll("nav button").forEach(button=>{
+button.classList.toggle("active",button.dataset.page===name);
+});
+
+window.scrollTo(0,0);
+
+if(initialized.has(name))return;
+initialized.add(name);
+
+if(name==="home")loadOverview();
+
+if(name==="markets"){
+loadList(category);
 loadChart(document.getElementById("asset").value);
-</script>
+}
 
+if(name==="news"){
+embed("newsFeed","timeline",{
+feedMode:"all_symbols",
+isTransparent:false,
+displayMode:"regular",
+width:"100%",
+height:"100%",
+colorTheme:"dark",
+locale:"it"
+});
+}
+
+if(name==="macro"){
+embed("calendarFeed","events",{
+colorTheme:"dark",
+isTransparent:false,
+width:"100%",
+height:"100%",
+locale:"it",
+importanceFilter:"0,1",
+countryFilter:"us,eu,it,de,gb,cn,jp"
+});
+}
+
+if(name==="analysis"){
+loadTechnical(document.getElementById("technicalAsset").value);
+loadRisk();
+}
+}
+
+document.querySelectorAll("nav button").forEach(button=>{
+button.onclick=()=>openPage(button.dataset.page);
+});
+
+function updateClock(){
+document.getElementById("clock").textContent=
+"Ora italiana · "+
+new Date().toLocaleString("it-IT",{
+timeZone:"Europe/Rome"
+});
+}
+
+updateClock();
+setInterval(updateClock,1000);
+openPage("home");
+
+</script>
 </body>
 </html>
