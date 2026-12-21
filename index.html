@@ -3,212 +3,225 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
 <title>Market Pulse Pro</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#080d18;
- color:#f1f5f9;
- font-family:Arial,sans-serif;
+margin:0;
+background:#080d18;
+color:#f1f5f9;
+font-family:Arial,sans-serif;
 }
 header{
- padding:22px 18px;
- background:#101a2b;
- border-bottom:1px solid #263449;
+padding:24px 18px;
+background:#101a2b;
+border-bottom:1px solid #263449;
 }
-.logo{font-size:23px;font-weight:bold}
+.logo{font-size:25px;font-weight:bold}
 .logo span{color:#20d6a0}
-.subtitle{color:#8b9bb1;font-size:12px;margin-top:6px}
-main{padding:18px;max-width:900px;margin:auto}
-h2{font-size:17px;margin:25px 0 14px}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
+.subtitle{
+color:#8b9bb1;
+font-size:12px;
+margin-top:8px;
 }
+main{
+padding:16px;
+max-width:1100px;
+margin:auto;
+}
+h2{font-size:19px;margin:25px 0 14px}
 .card{
- background:#111c2e;
- border:1px solid #263449;
- border-radius:13px;
- padding:16px;
+background:#111c2d;
+border:1px solid #263449;
+border-radius:14px;
+padding:14px;
+margin-bottom:16px;
 }
-.label{color:#91a1b7;font-size:12px}
-.price{font-size:23px;font-weight:bold;margin:10px 0}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+.label{color:#8b9bb1;font-size:13px}
+.value{font-size:23px;font-weight:bold;margin:10px 0}
 .green{color:#20d6a0}
-.red{color:#ff667a}
-.market{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:15px 0;
- border-bottom:1px solid #263449;
+select{
+width:100%;
+background:#172438;
+color:white;
+padding:14px;
+border:1px solid #334155;
+border-radius:9px;
+font-size:16px;
+margin-bottom:14px;
 }
-.asset{font-weight:bold}
-.symbol{font-size:11px;color:#91a1b7;margin-top:4px}
-.change{font-size:13px;font-weight:bold}
-.signal{
- display:inline-block;
- padding:6px 10px;
- border-radius:7px;
- font-size:11px;
- font-weight:bold;
- background:#153d35;
- color:#20d6a0;
+#chart{height:520px}
+.note{
+color:#8b9bb1;
+font-size:12px;
+line-height:1.6;
 }
-.hold{background:#3a321b;color:#f5c75b}
 footer{
- text-align:center;
- padding:25px;
- color:#718096;
- font-size:11px;
+text-align:center;
+padding:25px;
+color:#8b9bb1;
+font-size:12px;
 }
-button{
- background:#12b88a;
- color:#07131a;
- border:0;
- padding:12px 18px;
- border-radius:8px;
- font-weight:bold;
- cursor:pointer;
-}
+a{color:#20d6a0}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">MARKET <span>PULSE</span> PRO</div>
- <div class="subtitle">PROFESSIONAL MARKET MONITOR</div>
+<div class="logo">MARKET <span>PULSE</span> PRO</div>
+<div class="subtitle">PROFESSIONAL MARKET MONITOR · V2.0</div>
 </header>
 
 <main>
 
- <h2>Panoramica mercato</h2>
+<h2>Panoramica mercato</h2>
 
- <div class="grid">
-  <div class="card">
-   <div class="label">Market Status</div>
-   <div class="price green">ONLINE</div>
-   <div class="label">Dashboard attiva</div>
-  </div>
+<div class="grid">
+<div class="card">
+<div class="label">Fonte dati</div>
+<div class="value green">TradingView</div>
+<div class="label">Quotazioni di mercato</div>
+</div>
 
-  <div class="card">
-   <div class="label">Asset monitorati</div>
-   <div class="price">5</div>
-   <div class="label">Watchlist principale</div>
-  </div>
- </div>
+<div class="card">
+<div class="label">Watchlist</div>
+<div class="value">10 asset</div>
+<div class="label">Mercati globali</div>
+</div>
+</div>
 
- <h2>Mercati principali</h2>
+<h2>Quotazioni principali</h2>
 
- <div class="card" id="markets">
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<div class="tradingview-widget-copyright">
+<a href="https://www.tradingview.com/" target="_blank" rel="noopener">Dati di mercato TradingView</a>
+</div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{
+"symbols":[
+{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},
+{"proName":"BITSTAMP:ETHUSD","title":"Ethereum"},
+{"proName":"SP:SPX","title":"S&P 500"},
+{"proName":"NASDAQ:NDX","title":"Nasdaq 100"},
+{"proName":"OANDA:XAUUSD","title":"Oro"},
+{"proName":"TVC:USOIL","title":"Petrolio"},
+{"proName":"FX:EURUSD","title":"EUR/USD"},
+{"proName":"TVC:DXY","title":"Dollaro"},
+{"proName":"NASDAQ:NVDA","title":"Nvidia"},
+{"proName":"NASDAQ:AAPL","title":"Apple"}
+],
+"showSymbolLogo":true,
+"isTransparent":false,
+"displayMode":"adaptive",
+"colorTheme":"dark",
+"locale":"it"
+}
+</script>
+</div>
 
-  <div class="market">
-   <div>
-    <div class="asset">Bitcoin</div>
-    <div class="symbol">BTC / USD</div>
-   </div>
-   <div style="text-align:right">
-    <div class="price">$95,420</div>
-    <div class="change green">+2.45%</div>
-   </div>
-  </div>
+<h2>Grafico professionale</h2>
 
-  <div class="market">
-   <div>
-    <div class="asset">Ethereum</div>
-    <div class="symbol">ETH / USD</div>
-   </div>
-   <div style="text-align:right">
-    <div class="price">$3,280</div>
-    <div class="change green">+1.32%</div>
-   </div>
-  </div>
+<div class="card">
+<select id="asset" aria-label="Seleziona mercato">
+<option value="BITSTAMP:BTCUSD">Bitcoin</option>
+<option value="BITSTAMP:ETHUSD">Ethereum</option>
+<option value="SP:SPX">S&P 500</option>
+<option value="NASDAQ:NDX">Nasdaq 100</option>
+<option value="OANDA:XAUUSD">Oro</option>
+<option value="TVC:USOIL">Petrolio WTI</option>
+<option value="FX:EURUSD">EUR/USD</option>
+<option value="TVC:DXY">Indice Dollaro</option>
+<option value="NASDAQ:NVDA">Nvidia</option>
+<option value="NASDAQ:AAPL">Apple</option>
+</select>
 
-  <div class="market">
-   <div>
-    <div class="asset">S&P 500</div>
-    <div class="symbol">SPX</div>
-   </div>
-   <div style="text-align:right">
-    <div class="price">6,820</div>
-    <div class="change red">-0.42%</div>
-   </div>
-  </div>
+<div id="chart"></div>
 
-  <div class="market">
-   <div>
-    <div class="asset">NASDAQ</div>
-    <div class="symbol">NDX</div>
-   </div>
-   <div style="text-align:right">
-    <div class="price">25,120</div>
-    <div class="change green">+0.85%</div>
-   </div>
-  </div>
+<p class="note">
+Seleziona un asset per visualizzare il grafico.
+Puoi modificare intervallo temporale e indicatori
+direttamente dal grafico.
+</p>
+</div>
 
-  <div class="market">
-   <div>
-    <div class="asset">Gold</div>
-    <div class="symbol">XAU / USD</div>
-   </div>
-   <div style="text-align:right">
-    <div class="price">$4,280</div>
-    <div class="change green">+0.65%</div>
-   </div>
-  </div>
-
- </div>
-
- <h2>Trading Signals</h2>
-
- <div class="grid">
-  <div class="card">
-   <div class="label">BTC / USD</div>
-   <div class="price green">BUY</div>
-   <span class="signal">Bullish</span>
-  </div>
-
-  <div class="card">
-   <div class="label">ETH / USD</div>
-   <div class="price">HOLD</div>
-   <span class="signal hold">Neutral</span>
-  </div>
-
-  <div class="card">
-   <div class="label">NASDAQ</div>
-   <div class="price red">SELL</div>
-   <span class="signal hold">Bearish</span>
-  </div>
-
-  <div class="card">
-   <div class="label">GOLD</div>
-   <div class="price green">BUY</div>
-   <span class="signal">Bullish</span>
-  </div>
- </div>
-
- <h2>Market Pulse</h2>
- <div class="card">
-  <div class="label">Sistema di monitoraggio</div>
-  <div class="price green">ACTIVE</div>
-  <p style="font-size:13px;color:#91a1b7">
-   La dashboard è pronta per le successive integrazioni
-   di dati finanziari, grafici e indicatori tecnici.
-  </p>
-  <button onclick="alert('Market Pulse Pro è attivo!')">
-   TEST SISTEMA
-  </button>
- </div>
+<div class="card">
+<div class="label">Informazioni sui dati</div>
+<p class="note">
+Le quotazioni sono fornite da TradingView.
+Alcuni mercati possono avere dati ritardati
+o non disponibili. Verificare sempre i prezzi
+prima di effettuare operazioni finanziarie.
+</p>
+</div>
 
 </main>
 
 <footer>
- MARKET PULSE PRO · VERSION 1.0<br><br>
- Dati dimostrativi, non quotazioni in tempo reale.
- I segnali non costituiscono raccomandazioni finanziarie.
+MARKET PULSE PRO · VERSIONE 2.0<br>
+Financial Market Intelligence
 </footer>
+
+<script>
+function loadChart(symbol){
+const chart=document.getElementById("chart");
+chart.replaceChildren();
+
+const container=document.createElement("div");
+container.className="tradingview-widget-container";
+container.style.height="100%";
+container.style.width="100%";
+
+const widget=document.createElement("div");
+widget.className="tradingview-widget-container__widget";
+widget.style.height="calc(100% - 32px)";
+widget.style.width="100%";
+container.appendChild(widget);
+
+const credit=document.createElement("div");
+credit.className="tradingview-widget-copyright";
+const link=document.createElement("a");
+link.href="https://www.tradingview.com/";
+link.target="_blank";
+link.rel="noopener";
+link.textContent="Grafici TradingView";
+credit.appendChild(link);
+container.appendChild(credit);
+
+const script=document.createElement("script");
+script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+script.async=true;
+script.textContent=JSON.stringify({
+"autosize":true,
+"symbol":symbol,
+"interval":"60",
+"timezone":"Europe/Rome",
+"theme":"dark",
+"style":"1",
+"locale":"it",
+"allow_symbol_change":true,
+"hide_top_toolbar":false,
+"hide_legend":false,
+"calendar":false,
+"support_host":"https://www.tradingview.com"
+});
+container.appendChild(script);
+chart.appendChild(container);
+}
+
+document.getElementById("asset").addEventListener(
+"change",function(){loadChart(this.value);}
+);
+
+loadChart(document.getElementById("asset").value);
+</script>
 
 </body>
 </html>
