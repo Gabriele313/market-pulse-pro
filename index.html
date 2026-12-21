@@ -152,13 +152,13 @@ font-size:11px;
 color:var(--muted);
 padding:20px 0;
 }
-</style>
+input[type=number]{display:block;width:100%;padding:12px;background:#172438;color:white;border:1px solid #334155;border-radius:9px;font-size:16px;margin:6px 0 12px} #radResult p{line-height:1.5} #radResult strong{color:var(--green)} #csvData{max-width:100%}</style>
 </head>
 <body>
 
 <header>
 <div class="logo">MARKET <span>PULSE</span> PRO</div>
-<div class="subtitle">FINANCIAL INTELLIGENCE TERMINAL · V3.0</div>
+<div class="subtitle">LONG TERM INVESTMENT INTELLIGENCE · V4.0 FREE</div>
 <div id="clock" class="clock"></div>
 </header>
 
@@ -166,7 +166,7 @@ padding:20px 0;
 
 <section id="home" class="page active">
 
-<h2>Market Dashboard</h2>
+<h2>Investimenti LONG · oltre 5 anni</h2><div class="card"><h3>Radar investimenti</h3><p>Analizza il trend di lungo periodo e le correzioni, senza leva o short.</p><button onclick="openPage('radar')">Apri il radar LONG</button></div>
 
 <div class="grid">
 <div class="card">
@@ -177,7 +177,7 @@ padding:20px 0;
 
 <div class="card">
 <div class="label">TERMINALE</div>
-<div class="value green">V3.0</div>
+<div class="value green">V4.0 FREE</div>
 <div class="label">Financial Intelligence</div>
 </div>
 </div>
@@ -211,6 +211,10 @@ Nessun segnale garantisce risultati finanziari.
 
 </section>
 
+<section id="radar" class="page">
+<h2>Long Investment Radar</h2><div class="card"><h3>Analisi su dati giornalieri</h3><select id="radAsset"></select><button id="autoData">Carica storico BTC/ETH</button><p class="note">Recupero pubblico CoinGecko, soggetto a limiti e disponibilità. Per qualsiasi asset puoi importare un CSV giornaliero con colonne date,close (date ISO AAAA-MM-GG, separatore virgola, decimali con punto). Usa prezzi rettificati per azioni ed ETF, nella stessa valuta.</p><input id="csvData" type="file" accept=".csv,text/csv"><p id="radStatus" role="status" class="note">Nessun dato caricato.</p><div id="radResult"></div></div>
+<div class="card"><h3>Portafoglio e piano di accumulo</h3><label>Capitale già investito (€)<input id="invested" type="number" min="0" step="any"></label><label>Valore attuale (€)<input id="current" type="number" min="0" step="any"></label><label>Versamento mensile (€)<input id="monthly" type="number" min="0" step="any"></label><label>Anni di accumulo<input id="years" type="number" min="1" max="100" value="5"></label><button id="savePlan">Calcola e salva sul dispositivo</button><p id="planResult" role="status"></p><p class="note">Totale versamenti futuri senza ipotesi di rendimento. Il rendimento semplice non considera tempi dei flussi, dividendi, tasse o commissioni.</p></div>
+<div class="card"><h3>Verifica prima di investire</h3><p class="note">ETF: costi, diversificazione, indice e valuta. Azioni: utili, debito e valutazione. Crypto: adozione, liquidità e rischio. Oro e materie prime: ciclo, tassi reali e struttura dello strumento. I riferimenti CFD non sono strumenti da acquistare per questo piano. Il radar non verifica automaticamente questi fondamentali.</p></div></section>
 <section id="markets" class="page">
 
 <h2>Mercati globali</h2>
@@ -243,7 +247,7 @@ CFD, non quotazioni ufficiali degli indici.
 </div>
 
 <div class="card">
-<h3>Fonti istituzionali</h3>
+<h3>Fonti internazionali</h3><p><a href="https://www.reuters.com/markets/" target="_blank" rel="noopener">Reuters Markets</a></p><p><a href="https://www.bloomberg.com/markets" target="_blank" rel="noopener">Bloomberg Markets</a></p><p><a href="https://www.ft.com/markets" target="_blank" rel="noopener">Financial Times</a></p><p><a href="https://www.cnbc.com/markets/" target="_blank" rel="noopener">CNBC Markets</a></p><p class="note">Per leggere in italiano apri la fonte in Safari e usa Traduci sito web, se disponibile. Alcuni articoli richiedono abbonamento. Nessuna traduzione automatica interna.</p><h3>Fonti istituzionali</h3>
 <p><a href="https://www.federalreserve.gov/newsevents.htm" target="_blank" rel="noopener">Federal Reserve</a></p>
 <p><a href="https://www.ecb.europa.eu/" target="_blank" rel="noopener">Banca Centrale Europea</a></p>
 <p><a href="https://www.bls.gov/" target="_blank" rel="noopener">US Bureau of Labor Statistics</a></p>
@@ -326,7 +330,7 @@ Da valutare insieme a prezzo e contesto.
 </section>
 
 <footer>
-MARKET PULSE PRO V3.0<br>
+MARKET PULSE PRO V4.0 FREE<br>
 Financial Intelligence Terminal
 </footer>
 
@@ -336,7 +340,7 @@ Financial Intelligence Terminal
 <button class="active" data-page="home">
 <span>⌂</span>Home
 </button>
-<button data-page="markets">
+<button data-page="radar"><span>◎</span>Radar</button><button data-page="markets">
 <span>▥</span>Mercati
 </button>
 <button data-page="news">
@@ -353,6 +357,7 @@ Financial Intelligence Terminal
 <script>
 
 const groups={
+"ETF":[["Vanguard FTSE All-World UCITS ETF","MIL:VWCE"],["iShares Core MSCI World UCITS ETF","MIL:SWDA"],["iShares Core S&P 500 UCITS ETF","MIL:CSSPX"]],
 "Crypto":[
 ["Bitcoin","BITSTAMP:BTCUSD"],
 ["Ethereum","BITSTAMP:ETHUSD"],
@@ -492,7 +497,7 @@ function loadChart(symbol){
 embed("chart","advanced-chart",{
 autosize:true,
 symbol:symbol,
-interval:"60",
+interval:"W",
 timezone:"Europe/Rome",
 theme:"dark",
 style:"1",
@@ -511,7 +516,7 @@ support_host:"https://www.tradingview.com"
 
 function loadTechnical(symbol){
 embed("technical","technical-analysis",{
-interval:"1h",
+interval:"1W",
 width:"100%",
 height:"100%",
 isTransparent:false,
@@ -635,6 +640,29 @@ new Date().toLocaleString("it-IT",{
 timeZone:"Europe/Rome"
 });
 }
+
+
+fillSelect("radAsset");
+const rad=document.getElementById("radAsset"), statusEl=document.getElementById("radStatus"), result=document.getElementById("radResult");
+let requestId=0;
+function clearRadar(){requestId++;result.replaceChildren();statusEl.textContent="Nessun dato caricato per questo asset.";document.getElementById("csvData").value="";}
+rad.onchange=clearRadar;
+function analyze(rows,source){
+ const map=new Map();for(const [d,p] of rows){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d||!Number.isFinite(p)||p<=0)throw Error("Data o prezzo non valido");map.set(d,p);}
+ const a=[...map].sort((x,y)=>x[0].localeCompare(y[0]));if(a.length<200)throw Error("Servono almeno 200 chiusure giornaliere distinte.");
+ const last=a.at(-1), age=(Date.now()-Date.parse(last[0]))/86400000;if(age>7||age<0)throw Error("Ultima chiusura non recente o futura.");
+ if(a.some((x,i)=>i>0&&(Date.parse(x[0])-Date.parse(a[i-1][0]))/86400000>10))throw Error("Storico con intervalli troppo ampi: verifica i dati giornalieri.");
+ const p=a.map(x=>x[1]), mean=n=>p.slice(-n).reduce((x,y)=>x+y,0)/n, m50=mean(50),m200=mean(200), close=last[1], high=Math.max(...p.slice(-200)), dd=100*(close/high-1);
+ let up=0,down=0;for(let i=1;i<=14;i++){let d=p[p.length-i]-p[p.length-i-1];up+=Math.max(d,0);down+=Math.max(-d,0);}const rsi=up+down===0?50:100*up/(up+down);
+ let label,why;if(close<m200&&m50<m200){label="Riesaminare la tesi / rischio";why="Prezzo e media a 50 sedute sotto la media a 200. Non è un ordine di vendita.";}else if(close>m200&&m50>m200&&dd<=-5&&rsi>=35&&rsi<=65){label="Valutare accumulo";why="Trend positivo con correzione di almeno il 5% dal massimo delle ultime 200 sedute.";}else if(close>m50&&m50>m200&&rsi<70){label="Valutare ingresso / mantenimento";why="Prezzo e medie allineati al rialzo. Verificare valutazione e portafoglio.";}else{label="Attendere / monitorare";why="Condizioni tecniche miste o prezzo esteso.";}
+ statusEl.textContent=source+" · ultima chiusura "+last[0]+" · "+a.length+" sedute";
+ result.replaceChildren();for(const [k,v] of [["Valutazione tecnica",label],["Motivo",why],["Chiusura",close.toFixed(2)],["SMA 50 / 200",m50.toFixed(2)+" / "+m200.toFixed(2)],["RSI semplice 14",rsi.toFixed(1)],["Distanza dal massimo 200 sedute",dd.toFixed(1)+"%"],["Zona di riferimento",Math.min(m50,m200).toFixed(2)+" – "+Math.max(m50,m200).toFixed(2)],["Limiti","Regole illustrative non validate con backtest. Medie mobili non equivalgono a supporti certi. Nessun segnale personalizzato, nessuna previsione di rendimento."]]){const el=document.createElement("p"),b=document.createElement("strong");b.textContent=k+": ";el.append(b,document.createTextNode(v));result.append(el);}
+}
+document.getElementById("csvData").onchange=async function(){const f=this.files[0];if(!f)return;const id=++requestId;result.replaceChildren();try{const lines=(await f.text()).trim().split(/\r?\n/);if(id!==requestId)return;const h=lines.shift().replace(/^\uFEFF/,"").toLowerCase().split(",").map(x=>x.trim());const di=h.indexOf("date"),ci=h.indexOf("close");if(di<0||ci<0)throw Error("Intestazione richiesta: date,close");analyze(lines.filter(x=>x.trim()).map(x=>{const c=x.split(",");return [c[di].trim(),Number(c[ci])];}),"CSV importato (asset e valuta dichiarati dall’utente)");}catch(e){if(id===requestId)statusEl.textContent=e.message;}};
+document.getElementById("autoData").onclick=async()=>{const id=++requestId;result.replaceChildren();const coin={"BITSTAMP:BTCUSD":"bitcoin","BITSTAMP:ETHUSD":"ethereum"}[rad.value];if(!coin){statusEl.textContent="Disponibile solo per BTC ed ETH. Per gli altri asset importa un CSV.";return;}statusEl.textContent="Caricamento…";try{const r=await fetch("https://api.coingecko.com/api/v3/coins/"+coin+"/market_chart?vs_currency=usd&days=365&interval=daily");if(!r.ok)throw Error("Servizio non disponibile: HTTP "+r.status);const j=await r.json();if(id!==requestId)return;const today=new Date().toISOString().slice(0,10);analyze(j.prices.map(([t,p])=>[new Date(t).toISOString().slice(0,10),p]).filter(x=>x[0]<today),"CoinGecko USD · campioni giornalieri UTC");}catch(e){if(id===requestId)statusEl.textContent="Recupero non riuscito. Importa un CSV. "+e.message;}};
+const planIds=["invested","current","monthly","years"];
+try{const saved=JSON.parse(localStorage.getItem("mp4plan")||"null");if(saved)planIds.forEach((k,i)=>document.getElementById(k).value=saved[i]);}catch(e){}
+document.getElementById("savePlan").onclick=()=>{const raw=planIds.map(k=>document.getElementById(k).value),[i,c,m,y]=raw.map(Number),out=document.getElementById("planResult");if(raw.some(x=>x==="")||![i,c,m,y].every(Number.isFinite)||Math.min(i,c,m)<0||y<1||y>100||!Number.isInteger(y)){out.textContent="Inserisci valori validi.";return;}const eur=x=>x.toLocaleString("it-IT",{style:"currency",currency:"EUR"});out.textContent="Differenza valore/capitale: "+eur(c-i)+(i>0?" ("+((c-i)/i*100).toFixed(1)+"%)":"")+" · Versamenti futuri: "+eur(m*12*y);try{localStorage.setItem("mp4plan",JSON.stringify(raw));}catch(e){out.textContent+=" · Salvataggio locale non disponibile.";}};
 
 updateClock();
 setInterval(updateClock,1000);
